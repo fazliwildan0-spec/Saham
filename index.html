@@ -3,113 +3,98 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WILDAN STOCK PREMIUM</title>
 <style>
 :root{
---g:#00d69a;--bg:#080d12;--panel:#111922;
---line:#202d38;--muted:#8796a5;--ink:#edf5f2;
---red:#ff5968;
+--bg:#080d12;--panel:#111922;--line:#24313d;
+--green:#00d69a;--red:#ff5968;--text:#edf5f2;
+--muted:#8796a5;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:var(--bg);color:var(--ink);
-font-family:Arial,sans-serif;
-animation:pageIn .6s ease;
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;animation:fade .5s ease;
 }
-@keyframes pageIn{
-from{opacity:0;transform:translateY(12px)}
-to{opacity:1;transform:translateY(0)}
-}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 header{
-background:#0c141c;padding:17px 6%;
-display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:5;background:#0c141c;
 border-bottom:1px solid var(--line);
-position:sticky;top:0;z-index:10;
+padding:17px 6%;display:flex;justify-content:space-between;
+align-items:center;
 }
-.brand{font-size:20px;font-weight:bold;color:var(--g)}
-.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px}
-.status{font-size:12px;color:var(--g)}
+.brand{font-weight:bold;font-size:21px;color:var(--green)}
+.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.status{font-size:11px;color:var(--green)}
 main{max-width:1200px;margin:28px auto;padding:0 16px 40px}
 h1{font-size:27px;margin-bottom:5px}
-h2,h3{color:white}
-.muted{font-size:12px;color:var(--muted)}
+h3{margin-top:0}
+.muted{color:var(--muted);font-size:12px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
 .card{
 background:linear-gradient(145deg,#141f2a,#0e161e);
-border:1px solid var(--line);border-radius:15px;padding:18px;
-box-shadow:0 8px 25px #0003;
-transition:.3s;animation:cardIn .6s ease both;
+border:1px solid var(--line);border-radius:15px;
+padding:18px;box-shadow:0 8px 25px #0003;
+transition:.25s;animation:up .5s ease both;
 }
-.card:hover{transform:translateY(-5px);border-color:#00d69a66;box-shadow:0 12px 30px #00d69a12}
-@keyframes cardIn{
-from{opacity:0;transform:translateY(18px)}
-to{opacity:1;transform:translateY(0)}
-}
-.cards .card:nth-child(2){animation-delay:.1s}
-.cards .card:nth-child(3){animation-delay:.2s}
-.cards .card:nth-child(4){animation-delay:.3s}
+.card:hover{transform:translateY(-4px);border-color:#00d69a66}
+@keyframes up{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .card label{font-size:11px;color:var(--muted)}
-.big{font-size:21px;font-weight:bold;margin-top:10px;color:var(--g);text-shadow:0 0 15px #00d69a25}
+.big{font-size:20px;font-weight:bold;color:var(--green);margin-top:10px;overflow-wrap:anywhere}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 input{
-width:100%;padding:13px;border:1px solid var(--line);
-border-radius:9px;margin:8px 0;outline:none;
-background:#0a1118;color:white;transition:.25s;
+width:100%;padding:13px;margin:8px 0;
+background:#09121a;border:1px solid var(--line);
+border-radius:9px;color:white;outline:none;
 }
-input:focus{border-color:var(--g);box-shadow:0 0 0 3px #00d69a18}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #00d69a18}
 button{
 padding:12px 15px;border:0;border-radius:9px;
-cursor:pointer;font-weight:bold;transition:all .25s;
+font-weight:bold;cursor:pointer;transition:.2s;
 }
 button:hover{transform:translateY(-2px);filter:brightness(1.15)}
-button:active{transform:scale(.96)}
-.buy{background:linear-gradient(135deg,#00d69a,#009b70);color:#001b12}
+button:active{transform:scale(.97)}
+.buy{background:var(--green);color:#001b12}
 .sell{background:#351b24;color:#ff6473;border:1px solid #71313d}
-.secondary{background:#182a2c;color:var(--g)}
+.secondary,.tab{background:#182a2c;color:var(--green)}
 .stock{
-display:flex;justify-content:space-between;padding:14px 7px;
-border-bottom:1px solid var(--line);cursor:pointer;
-transition:.2s;border-radius:7px;
+display:flex;justify-content:space-between;align-items:center;
+padding:13px 8px;border-bottom:1px solid var(--line);
+cursor:pointer;border-radius:7px;transition:.2s;
 }
 .stock:hover{background:#1b2a32;padding-left:13px}
+.stock.active{background:#102d27;border-left:3px solid var(--green)}
 .stock b{font-size:13px}
 .stock small{display:block;color:var(--muted);margin-top:5px}
-.stock.active{background:#102d27;border-left:3px solid var(--g);padding-left:12px}
-.stock.active b{color:var(--g)}
+.price-up{color:var(--green)!important}
+.price-down{color:var(--red)!important}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.chart{margin-top:18px;overflow:hidden;padding:17px 0 0}
+.chart{margin-top:17px;padding:17px 0 0;overflow:hidden}
+.chart-head{padding:0 17px}
 iframe{width:100%;height:390px;border:0;background:#0b1118}
-.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
-.tab{background:#15212b;color:#aab8c4;border:1px solid var(--line)}
-.tab.active{background:var(--g);color:#001b12}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
-th,td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line)}
-th{color:var(--muted)}td{color:#e1e9e5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.tab{border:1px solid var(--line);color:#aab8c4}
+.tab.active{background:var(--green);color:#001b12}
 .tablewrap{overflow:auto}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:12px}
+th,td{padding:13px 9px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
 .notice{
-background:#10251f;border:1px solid #1b493b;padding:15px;
-border-radius:11px;font-size:11px;line-height:1.7;
-margin-top:18px;color:#a5c8b9;
+background:#10251f;border:1px solid #1b493b;
+padding:14px;border-radius:11px;font-size:11px;
+line-height:1.7;margin-top:18px;color:#a5c8b9;
 }
 .toast{
 display:none;position:fixed;bottom:20px;left:50%;
 transform:translateX(-50%);background:#14251f;
-border:1px solid var(--g);color:white;padding:13px 18px;
-border-radius:10px;font-size:12px;z-index:20;
-box-shadow:0 5px 25px #0008;animation:toastIn .3s ease;
-}
-@keyframes toastIn{
-from{opacity:0;transform:translate(-50%,15px)}
-to{opacity:1;transform:translate(-50%,0)}
+border:1px solid var(--green);color:white;
+padding:13px 18px;border-radius:10px;z-index:20;
+box-shadow:0 5px 25px #0008;
 }
 @media(max-width:750px){
 .cards{grid-template-columns:1fr 1fr}
 .layout{grid-template-columns:1fr}
 iframe{height:340px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -119,41 +104,38 @@ iframe{height:340px}
 <div class="brand">↗ WILDAN STOCK
 <small>PREMIUM STOCK SIMULATOR</small>
 </div>
-<span class="status">● VIRTUAL MODE</span>
+<div class="status">● MARKET SIMULATION</div>
 </header>
 
 <main>
 <h1>Trading Dashboard</h1>
-<p class="muted">Selamat datang di WILDAN STOCK Premium.</p>
+<p class="muted">Pantau pergerakan saham dan uji transaksi menggunakan uang virtual.</p>
 
 <div class="cards">
 <div class="card"><label>Saldo tersedia</label><div class="big" id="cash">Rp100.000.000</div></div>
-<div class="card"><label>Nilai saham</label><div class="big" id="portfolio">Rp0</div></div>
+<div class="card"><label>Nilai portofolio</label><div class="big" id="portfolio">Rp0</div></div>
 <div class="card"><label>Total aset</label><div class="big" id="assets">Rp100.000.000</div></div>
 <div class="card"><label>Untung / Rugi</label><div class="big" id="profit">Rp0</div></div>
 </div>
 
 <div class="layout">
 <div class="card">
-<h3>📈 Daftar Saham</h3>
+<h3>📈 Daftar Saham Indonesia</h3>
 <input id="search" placeholder="Cari kode atau nama saham...">
 <div id="stockList"></div>
 </div>
 
 <div class="card">
-<h3>💹 Transaksi Saham</h3>
-<p class="muted">Saham dipilih</p>
+<h3>💹 Transaksi Virtual</h3>
+<p class="muted">Saham pilihan</p>
 <h2 id="code">BBCA</h2>
-<p class="muted" id="name">Bank Central Asia Tbk</p>
-
-<label class="muted">Harga simulasi per lembar (Rp)</label>
-<input id="price" type="number" value="10000" min="1">
-
+<p class="muted" id="name"></p>
+<label class="muted">Harga simulasi terbaru</label>
+<div class="big" id="currentPrice">Rp10.000</div>
+<p id="movement" class="muted">Menunggu pergerakan...</p>
 <label class="muted">Jumlah lembar saham</label>
 <input id="qty" type="number" value="1" min="1" step="1">
-
-<p class="muted" id="estimate">Total: Rp10.000</p>
-
+<p id="estimate" class="muted">Total: Rp10.000</p>
 <div class="actions">
 <button class="buy" id="buy">BELI SAHAM</button>
 <button class="sell" id="sell">JUAL SAHAM</button>
@@ -162,8 +144,8 @@ iframe{height:340px}
 </div>
 
 <div class="card chart">
-<div style="padding:0 17px">
-<h3>📊 Grafik Saham</h3>
+<div class="chart-head">
+<h3>📊 Grafik Referensi Saham</h3>
 <p class="muted" id="chartLabel">IDX:BBCA</p>
 </div>
 <iframe id="chart" title="Grafik saham TradingView"
@@ -173,8 +155,8 @@ src="https://s.tradingview.com/widgetembed/?symbol=IDX%3ABBCA&interval=D&theme=d
 
 <div class="tabs">
 <button class="tab active" data-tab="portfolioPanel">PORTOFOLIO</button>
-<button class="tab" data-tab="historyPanel">RIWAYAT</button>
-<button class="secondary" id="reset">RESET AKUN</button>
+<button class="tab" data-tab="historyPanel">RIWAYAT TRANSAKSI</button>
+<button class="secondary" id="reset">RESET SIMULASI</button>
 </div>
 
 <div class="card">
@@ -182,9 +164,7 @@ src="https://s.tradingview.com/widgetembed/?symbol=IDX%3ABBCA&interval=D&theme=d
 <h3>💼 Portofolio Saya</h3>
 <div class="tablewrap">
 <table>
-<thead>
-<tr><th>Kode</th><th>Jumlah</th><th>Harga rata-rata</th><th>Harga terakhir</th><th>Nilai</th></tr>
-</thead>
+<thead><tr><th>Kode</th><th>Jumlah</th><th>Harga rata-rata</th><th>Harga sekarang</th><th>Nilai</th></tr></thead>
 <tbody id="holdings"></tbody>
 </table>
 </div>
@@ -194,9 +174,7 @@ src="https://s.tradingview.com/widgetembed/?symbol=IDX%3ABBCA&interval=D&theme=d
 <h3>📋 Riwayat Transaksi</h3>
 <div class="tablewrap">
 <table>
-<thead>
-<tr><th>Waktu</th><th>Transaksi</th><th>Kode</th><th>Jumlah</th><th>Harga</th><th>Total</th></tr>
-</thead>
+<thead><tr><th>Waktu</th><th>Jenis</th><th>Kode</th><th>Jumlah</th><th>Harga</th><th>Total</th></tr></thead>
 <tbody id="history"></tbody>
 </table>
 </div>
@@ -204,7 +182,7 @@ src="https://s.tradingview.com/widgetembed/?symbol=IDX%3ABBCA&interval=D&theme=d
 </div>
 
 <div class="notice">
-<b>MODE SIMULASI:</b> Semua transaksi menggunakan uang virtual. Harga transaksi diisi manual dan bukan harga pasar otomatis. Grafik TradingView hanya sebagai referensi. Tidak ada uang sungguhan yang digunakan.
+<b>INFORMASI SIMULASI:</b> Harga saham bergerak otomatis secara acak untuk latihan. Ini bukan harga real-time Bursa Efek Indonesia. Grafik TradingView merupakan referensi terpisah. Tidak ada transaksi uang sungguhan.
 </div>
 </main>
 
@@ -232,20 +210,23 @@ const stocks=[
 ["PGAS","Perusahaan Gas Negara Tbk",1500]
 ];
 
-const defaults=()=>({
-cash:INITIAL,
-holdings:{},
-history:[]
-});
+const defaults=()=>({cash:INITIAL,holdings:{},history:[]});
 
 let state;
 try{
 state=JSON.parse(localStorage.getItem("wildanStockSim"))||defaults();
-}catch(e){
-state=defaults();
-}
+if(!state.holdings||!state.history||!Number.isFinite(state.cash)) state=defaults();
+}catch(e){state=defaults()}
 
 let selected="BBCA";
+const marketPrices={};
+const previousPrices={};
+
+stocks.forEach(s=>{
+marketPrices[s[0]]=s[2];
+previousPrices[s[0]]=s[2];
+});
+
 const $=id=>document.getElementById(id);
 const money=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
 
@@ -256,11 +237,8 @@ localStorage.setItem("wildanStockSim",JSON.stringify(state));
 function toast(message){
 $("toast").textContent=message;
 $("toast").style.display="block";
-setTimeout(()=>$("toast").style.display="none",2200);
-}
-
-function getPrice(code){
-return Number(state.holdings[code]?.lastPrice||stocks.find(s=>s[0]===code)[2]);
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>$("toast").style.display="none",2200);
 }
 
 function renderStocks(){
@@ -270,12 +248,23 @@ const filtered=stocks.filter(s=>
 (s[0]+" "+s[1]).toLowerCase().includes(q)
 );
 
-$("stockList").innerHTML=filtered.map(s=>`
-<div class="stock ${selected===s[0]?"active":""}" data-code="${s[0]}">
-<div><b>${s[0]}</b><small>${s[1]}</small></div>
-<span style="color:#00d69a">Pilih →</span>
+$("stockList").innerHTML=filtered.map(s=>{
+const code=s[0];
+const price=marketPrices[code];
+const diff=price-previousPrices[code];
+const up=diff>=0;
+
+return `
+<div class="stock ${selected===code?"active":""}" data-code="${code}">
+<div><b>${code}</b><small>${s[1]}</small></div>
+<div style="text-align:right">
+<b>${money(price)}</b>
+<small class="${up?"price-up":"price-down"}">
+${up?"▲":"▼"} ${Math.abs(diff).toLocaleString("id-ID")}
+</small>
 </div>
-`).join("")||"<p class='muted'>Saham tidak ditemukan.</p>";
+</div>`;
+}).join("")||"<p class='muted'>Saham tidak ditemukan.</p>";
 
 document.querySelectorAll(".stock").forEach(el=>{
 el.onclick=()=>selectStock(el.dataset.code);
@@ -285,31 +274,35 @@ el.onclick=()=>selectStock(el.dataset.code);
 function selectStock(code){
 selected=code;
 const s=stocks.find(x=>x[0]===code);
-
 $("code").textContent=code;
 $("name").textContent=s[1];
-$("price").value=getPrice(code);
-$("chartLabel").textContent="IDX:"+code+" · TradingView";
-
-$("chart").src=
-"https://s.tradingview.com/widgetembed/?symbol=IDX%3A"+
-encodeURIComponent(code)+
-"&interval=D&theme=dark&style=1&timezone=Asia%2FJakarta&locale=id";
-
+$("chartLabel").textContent="IDX:"+code+" · Grafik referensi";
+$("chart").src="https://s.tradingview.com/widgetembed/?symbol=IDX%3A"+
+encodeURIComponent(code)+"&interval=D&theme=dark&style=1&timezone=Asia%2FJakarta&locale=id";
+updateSelected();
 renderStocks();
+}
+
+function updateSelected(){
+const price=marketPrices[selected];
+const diff=price-previousPrices[selected];
+$("currentPrice").textContent=money(price);
+$("currentPrice").style.color=diff>=0?"var(--green)":"var(--red)";
+$("movement").textContent=(diff>=0?"▲ Naik ":"▼ Turun ")+money(Math.abs(diff))+" pada simulasi terakhir";
+$("movement").style.color=diff>=0?"var(--green)":"var(--red)";
 estimate();
 }
 
 function estimate(){
-const total=Number($("price").value)*Number($("qty").value);
-$("estimate").textContent="Total: "+money(total||0);
+const qty=Number($("qty").value);
+$("estimate").textContent="Total: "+money(marketPrices[selected]*(qty||0));
 }
 
 function render(){
 let value=0;
 
-Object.values(state.holdings).forEach(h=>{
-value+=h.qty*h.lastPrice;
+Object.entries(state.holdings).forEach(([code,h])=>{
+value+=h.qty*marketPrices[code];
 });
 
 $("cash").textContent=money(state.cash);
@@ -318,7 +311,7 @@ $("assets").textContent=money(state.cash+value);
 
 const pnl=state.cash+value-INITIAL;
 $("profit").textContent=(pnl>=0?"+":"")+money(pnl);
-$("profit").style.color=pnl>=0?"#00d69a":"#ff5968";
+$("profit").style.color=pnl>=0?"var(--green)":"var(--red)";
 
 const rows=Object.entries(state.holdings).filter(([c,h])=>h.qty>0);
 
@@ -327,62 +320,42 @@ $("holdings").innerHTML=rows.map(([code,h])=>`
 <td><b>${code}</b></td>
 <td>${h.qty}</td>
 <td>${money(h.avgPrice)}</td>
-<td>${money(h.lastPrice)}</td>
-<td>${money(h.qty*h.lastPrice)}</td>
-</tr>
-`).join("")||"<tr><td colspan='5'>Belum memiliki saham.</td></tr>";
+<td>${money(marketPrices[code])}</td>
+<td>${money(h.qty*marketPrices[code])}</td>
+</tr>`).join("")||"<tr><td colspan='5'>Belum memiliki saham.</td></tr>";
 
 $("history").innerHTML=state.history.slice().reverse().map(t=>`
 <tr>
-<td>${t.time}</td>
-<td>${t.type}</td>
-<td>${t.code}</td>
-<td>${t.qty}</td>
-<td>${money(t.price)}</td>
-<td>${money(t.total)}</td>
-</tr>
-`).join("")||"<tr><td colspan='6'>Belum ada transaksi.</td></tr>";
+<td>${t.time}</td><td>${t.type}</td><td>${t.code}</td>
+<td>${t.qty}</td><td>${money(t.price)}</td><td>${money(t.total)}</td>
+</tr>`).join("")||"<tr><td colspan='6'>Belum ada transaksi.</td></tr>";
 }
 
 function trade(type){
 const qty=Number($("qty").value);
-const price=Number($("price").value);
+const price=marketPrices[selected];
 const total=qty*price;
 
-if(!Number.isSafeInteger(qty)||qty<1||
-!Number.isSafeInteger(price)||price<1||
-!Number.isSafeInteger(total)){
-toast("Masukkan harga dan jumlah yang valid.");
+if(!Number.isSafeInteger(qty)||qty<1||!Number.isSafeInteger(total)){
+toast("Jumlah saham tidak valid.");
 return;
 }
 
-let h=state.holdings[selected]||
-{qty:0,avgPrice:0,lastPrice:price};
+let h=state.holdings[selected]||{qty:0,avgPrice:0};
 
 if(type==="BELI"){
-if(total>state.cash){
-toast("Saldo virtual tidak cukup.");
-return;
-}
+if(total>state.cash){toast("Saldo virtual tidak cukup.");return;}
 h.avgPrice=((h.qty*h.avgPrice)+total)/(h.qty+qty);
 h.qty+=qty;
-h.lastPrice=price;
 state.cash-=total;
 }else{
-if(qty>h.qty){
-toast("Saham yang dimiliki tidak cukup.");
-return;
-}
+if(qty>h.qty){toast("Jumlah saham tidak mencukupi.");return;}
 h.qty-=qty;
-h.lastPrice=price;
 state.cash+=total;
 }
 
-if(h.qty===0){
-delete state.holdings[selected];
-}else{
-state.holdings[selected]=h;
-}
+if(h.qty===0)delete state.holdings[selected];
+else state.holdings[selected]=h;
 
 state.history.push({
 type,code:selected,qty,price,total,
@@ -392,12 +365,26 @@ time:new Date().toLocaleString("id-ID")
 save();
 render();
 renderStocks();
-toast(type==="BELI"?"Pembelian berhasil!":"Penjualan berhasil!");
+toast(type==="BELI"?"Berhasil membeli saham virtual!":"Berhasil menjual saham virtual!");
+}
+
+function simulateMarket(){
+stocks.forEach(s=>{
+const code=s[0];
+previousPrices[code]=marketPrices[code];
+
+// Simulasi perubahan harga acak sekitar -0,6% hingga +0,6%
+const movement=(Math.random()-0.5)*0.012;
+marketPrices[code]=Math.max(1,Math.round(marketPrices[code]*(1+movement)));
+});
+
+renderStocks();
+render();
+updateSelected();
 }
 
 $("buy").onclick=()=>trade("BELI");
 $("sell").onclick=()=>trade("JUAL");
-$("price").oninput=estimate;
 $("qty").oninput=estimate;
 $("search").oninput=renderStocks;
 
@@ -411,18 +398,21 @@ $("historyPanel").hidden=btn.dataset.tab!=="historyPanel";
 });
 
 $("reset").onclick=()=>{
-if(confirm("Reset seluruh akun simulasi?")){
+if(confirm("Yakin ingin menghapus semua data simulasi?")){
 state=defaults();
 save();
 render();
 selectStock("BBCA");
-toast("Akun berhasil direset.");
+toast("Simulasi berhasil direset.");
 }
 };
 
-renderStocks();
 render();
+renderStocks();
 selectStock("BBCA");
+
+// Pergerakan harga setiap 2,5 detik
+setInterval(simulateMarket,2500);
 </script>
 </body>
 </html>
